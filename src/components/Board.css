@@ -1,0 +1,19 @@
+#game_board {
+  display: grid;
+  row-gap: 5px;
+  column-gap: 5px;
+}
+
+.card {
+  border: 1px solid green;
+}
+
+.card:hover {
+  background-color: green;
+  color: white;
+  cursor: pointer;
+}
+
+.card:active {
+  background-color: red;
+}

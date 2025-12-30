@@ -1,5 +1,7 @@
 import { useState } from "react";
 import Board from "./Board";
+import randomEmoji from "../content_sources/emoji.js";
+import "./Game.css";
 
 function randomCharacter() {
   return String.fromCharCode(
@@ -11,7 +13,7 @@ function generateContent(num) {
   let content = [];
   for (let i = 0; i < num; i++) {
     while (true) {
-      let rc = randomCharacter();
+      let rc = randomEmoji();
       if (content.every((el) => el.content !== rc)) {
         content.push({ id: i, content: rc });
         break;
@@ -52,52 +54,58 @@ function Game() {
 
   return (
     <div id="game">
-      <p>Current score: {currentScore}</p>
-      <p>High score: {highScore}</p>
+      <div>
+        <p>
+          Current score: {currentScore} High score: {highScore}
+        </p>
+      </div>
 
-      <label htmlFor="board_height">Board height:</label>
-      <select
-        name="height"
-        id="board_height"
-        onChange={(e) => {
-          setBoardSize({ ...boardSize, height: Number(e.target.value) });
-          setContent(generateContent(boardSize.width * Number(e.target.value)));
-          saveScore();
-        }}
-        defaultValue={boardSize.height}
-      >
-        {Array(5)
-          .fill(0)
-          .map((_, index) => (
-            <option value={index + 1} key={index + 1}>
-              {index + 1}
-            </option>
-          ))}
-      </select>
-      <br />
+      <div>
+        <label htmlFor="board_height">Board height:</label>
+        <select
+          name="height"
+          id="board_height"
+          onChange={(e) => {
+            saveScore();
+            setBoardSize({ ...boardSize, height: Number(e.target.value) });
+            setContent(
+              generateContent(boardSize.width * Number(e.target.value)),
+            );
+          }}
+          defaultValue={boardSize.height}
+        >
+          {Array(5)
+            .fill(0)
+            .map((_, index) => (
+              <option value={index + 1} key={index + 1}>
+                {index + 1}
+              </option>
+            ))}
+        </select>
 
-      <label htmlFor="board_width">Board width:</label>
-      <select
-        name="width"
-        id="board_width"
-        onChange={(e) => {
-          setBoardSize({ ...boardSize, width: Number(e.target.value) });
-          setContent(
-            generateContent(boardSize.height * Number(e.target.value)),
-          );
-          saveScore();
-        }}
-        defaultValue={boardSize.width}
-      >
-        {Array(5)
-          .fill(0)
-          .map((_, index) => (
-            <option value={index + 1} key={index + 1}>
-              {index + 1}
-            </option>
-          ))}
-      </select>
-      <br />
+        <label htmlFor="board_width">Board width:</label>
+        <select
+          name="width"
+          id="board_width"
+          onChange={(e) => {
+            saveScore();
+            setBoardSize({ ...boardSize, width: Number(e.target.value) });
+            setContent(
+              generateContent(boardSize.height * Number(e.target.value)),
+            );
+          }}
+          defaultValue={boardSize.width}
+        >
+          {Array(5)
+            .fill(0)
+            .map((_, index) => (
+              <option value={index + 1} key={index + 1}>
+                {index + 1}
+              </option>
+            ))}
+        </select>
+        <br />
+      </div>
 
       <Board
         x={boardSize.height}

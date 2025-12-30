@@ -27,7 +27,15 @@ function createBoard(x, y) {
 }
 
 function Board({ x, y, content, onCardSelected }) {
+  console.log(`Content: `);
+  console.log(content);
   const [board, setBoard] = useState(createBoard(x, y));
+
+  if (board && board.length !== x * y) {
+    setBoard(createBoard(x, y));
+    return <></>;
+  }
+  console.log(`Board: ${board}`);
 
   function shuffleBoard() {
     setBoard(shuffleArray(board));
@@ -42,7 +50,7 @@ function Board({ x, y, content, onCardSelected }) {
     >
       {board.map((index) => (
         <Card
-          key={`c_${index}`}
+          key={`c_${content[index].id}`}
           content={content[index].content}
           onClick={() => {
             onCardSelected(content[index].id);
